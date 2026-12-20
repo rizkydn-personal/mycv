@@ -26,14 +26,16 @@ jobs:
           persist-credentials: false
       - name: Periksa berkas situs
         run: |
-          test -s dist/index.html
-          test -s dist/style.css
-          test -s dist/app.js
-          test -s dist/assets/ilustrasi.webp
-          test -s dist/assets/CV-Rizky.pdf
+          test -s index.html
+          test -s style.css
+          test -s app.js
+          test -s assets/ilustrasi.webp
+          test -s assets/CV-Rizky.pdf
+          mkdir _site
+          cp -R index.html style.css app.js assets _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
